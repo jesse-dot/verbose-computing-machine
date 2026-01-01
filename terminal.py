@@ -321,8 +321,16 @@ Note: You can also run system commands directly.
             shutil.copy2(src, dst)
             self.write_output(f"Copied: {args[0]} -> {args[1]}\n")
         elif src.is_dir():
-            shutil.copytree(src, dst)
-            self.write_output(f"Copied directory: {args[0]} -> {args[1]}\n")
+            try:
+                # dirs_exist_ok parameter added in Python 3.8
+                import sys
+                if sys.version_info >= (3, 8):
+                    shutil.copytree(src, dst, dirs_exist_ok=True)
+                else:
+                    shutil.copytree(src, dst)
+                self.write_output(f"Copied directory: {args[0]} -> {args[1]}\n")
+            except Exception as e:
+                self.write_output(f"cp: {str(e)}\n")
         else:
             self.write_output(f"cp: {args[0]}: No such file or directory\n")
             
@@ -362,7 +370,7 @@ Note: You can also run system commands directly.
         try:
             user = os.getlogin()
             self.write_output(f"{user}\n")
-        except:
+        except (OSError, AttributeError):
             self.write_output(f"{os.environ.get('USER', 'unknown')}\n")
             
     def cmd_date(self):

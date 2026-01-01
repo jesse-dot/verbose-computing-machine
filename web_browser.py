@@ -283,6 +283,6 @@ For more information about Python OS, visit the About page.
     def click_link(self, event):
         """Handle link click"""
         # Get the clicked text
-        index = self.content_area.index("@%s,%s" % (event.x, event.y))
+        index = self.content_area.index(f"@{event.x},{event.y}")
         # For now, just show a message
         messagebox.showinfo("Link", "Link clicked! In a full browser, this would navigate to another page.")
