@@ -1,0 +1,2 @@
+# Core dependencies for the Python OS
+# tkinter is included with Python, no need to install separately
